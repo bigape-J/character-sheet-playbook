@@ -203,6 +203,12 @@
     margin-top: 2px;
   }
 
+  .num-dot--ref {
+    background: var(--hl-yellow);
+    color: var(--ink-head);
+    border: 1px solid var(--line-dark);
+  }
+
   .mini-bar {
     display: inline-block;
     width: 14px;
@@ -422,12 +428,12 @@
   .s03-copy {
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 16px;
     z-index: 2;
   }
 
   .s03-headline {
-    font-size: clamp(22px, 2.2vw, 31px);
+    font-size: clamp(20px, 1.95vw, 27px);
     font-weight: 400;
     line-height: 1.38;
     letter-spacing: -0.035em;
@@ -437,28 +443,28 @@
   .s03-steps {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 11px;
     border-top: 1px solid var(--line-card);
-    padding-top: 20px;
+    padding-top: 14px;
   }
 
   .s03-step {
     display: flex;
-    gap: 12px;
+    gap: 11px;
     align-items: flex-start;
   }
 
   .s03-step-title {
-    font-size: 15.5px;
+    font-size: 14.5px;
     font-weight: 700;
     color: var(--ink-head);
-    margin-bottom: 4px;
+    margin-bottom: 2px;
   }
 
   .s03-step-desc {
-    font-size: 13.2px;
+    font-size: 12.6px;
     color: var(--ink-body);
-    line-height: 1.55;
+    line-height: 1.48;
   }
 
   .s03-art-wrap {
@@ -933,15 +939,20 @@
     border-top: 1px solid var(--line-card);
     padding-top: 16px;
     display: grid;
-    grid-template-columns: 1fr auto 1fr auto 1fr;
-    gap: 12px;
+    grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+    gap: 10px;
     align-items: center;
   }
 
   .flow-step {
     background: #FFFFFF;
     border: 1px solid var(--line-card);
-    padding: 11px 14px;
+    padding: 10px 12px;
+  }
+
+  .flow-step.ref-step {
+    background: #FCFDE0;
+    border-color: var(--line-dark);
   }
 
   .flow-step.final {
@@ -1276,7 +1287,7 @@
         </div>
         <div class="s02-spec-row">
           <span>작업 순서 )</span>
-          <span><strong>① 기준 사진 1장 먼저 만들기</strong>(안 나오면 Midjourney) &nbsp;→&nbsp; <strong>② 그 사진으로 시트 3장 뽑기</strong> &nbsp;→&nbsp; <strong>③ 3장 미리 테스트하고 완료</strong></span>
+          <span><strong>0. 레퍼런스 모으기</strong> &nbsp;→&nbsp; <strong>① 기준 사진 1장 확정</strong>(안 나오면 Midjourney) &nbsp;→&nbsp; <strong>② 시트 3장 뽑기</strong> &nbsp;→&nbsp; <strong>③ 3장 테스트 후 완료</strong></span>
         </div>
       </div>
 
@@ -1285,8 +1296,12 @@
           <h3 class="colophon-head"><span class="mini-bar"></span>꼭 지켜야 할 5가지 약속</h3>
           <ul class="colophon-list">
             <li>
+              <strong>레퍼런스(참고 사진) 먼저 제대로 모으기</strong>
+              <span class="colophon-sub">말로만 쓰면 뻔한 얼굴이 나옴 · 핀터레스트·인스타에서 원하는 분위기·질감 사진 먼저 찾기</span>
+            </li>
+            <li>
               <strong>처음부터 4방향 한 번에 뽑지 않기</strong>
-              <span class="colophon-sub">기준 사진 1장을 먼저 완벽히 만든 뒤, 그 사진으로 시트 뽑기</span>
+              <span class="colophon-sub">레퍼런스로 기준 사진 1장을 먼저 완벽히 만든 뒤 시트 뽑기</span>
             </li>
             <li>
               <strong>시트 안에 글자 넣지 않기</strong>
@@ -1297,12 +1312,8 @@
               <span class="colophon-sub">매번 맨 처음 만든 원본 시트만 참고 사진으로 넣기</span>
             </li>
             <li>
-              <strong>배경은 단색 회색, 조명은 밝고 균일하게</strong>
-              <span class="colophon-sub">노란 조명·배경 흐림을 빼야 나중에 어떤 장면에도 자연스러움</span>
-            </li>
-            <li>
-              <strong>한쪽에만 있는 특징은 '화면 기준'으로 적기</strong>
-              <span class="colophon-sub">정면에서 오른쪽이면 뒷모습에서는 왼쪽이라고 꼭 같이 적기</span>
+              <strong>회색 배경 + 한쪽 특징은 '화면 기준'으로</strong>
+              <span class="colophon-sub">단색 회색 배경·기본 조명, 정면 오른쪽이면 뒷모습 왼쪽 명시</span>
             </li>
           </ul>
         </div>
@@ -1338,20 +1349,30 @@
   <!-- SLIDE 03: 2-STEP METHOD & POP ILLUSTRATION (P03/P05) -->
   <section class="slide slide--2x1 s03" data-slide="3">
     <div class="s03-copy">
-      <div class="t-eyebrow">02 · 작업 순서 3단계</div>
+      <div class="t-eyebrow">02 · 작업 순서 (레퍼런스가 진짜 중요합니다!)</div>
       <div class="s03-headline">
-        처음부터 4방향 한 번에 뽑지 마세요<br>
-        <span class="hl">기준 사진 1장 확정 → 시트 3장으로 넓히기</span>&nbsp;!
+        말로만 적지 마세요 — 레퍼런스가 반 이상입니다<br>
+        <span class="hl">레퍼런스 모으기 → 기준 1장 → 시트 3장</span>&nbsp;!
       </div>
 
       <div class="s03-steps">
         <div class="s03-step">
+          <span class="num-dot num-dot--ref">0</span>
+          <div>
+            <div class="s03-step-title">만들고 싶은 캐릭터 '레퍼런스' 먼저 모으기</div>
+            <div class="s03-step-desc">
+              핀터레스트·인스타·유튜브에서 원하는 <strong>얼굴선·체형·헤어·질감</strong> 사진을 먼저 찾습니다.<br>
+              사진마다 <strong>"1번은 분위기, 2번은 체형, 3번은 질감"</strong>처럼 가져올 것만 딱 정해 조합하세요(그대로 복제 금지).
+            </div>
+          </div>
+        </div>
+        <div class="s03-step">
           <span class="num-dot">1</span>
           <div>
-            <div class="s03-step-title">기준 사진 1장 먼저 완벽히 만들기</div>
+            <div class="s03-step-title">레퍼런스로 기준 사진 1장 완벽히 만들기</div>
             <div class="s03-step-desc">
-              정면 서 있는 모습 + 깔끔한 회색 배경 + 밝은 기본 조명으로 1장만 먼저 뽑습니다.<br>
-              <strong>Seedream 4.5</strong>에서 원하는 얼굴이 너무 안 나오면 <strong>Midjourney</strong>로 첫 사진을 먼저 확정하세요.
+              정면 서 있는 모습 + 깔끔한 회색 배경 + 밝은 기본 조명.<br>
+              <strong>Seedream 4.5</strong>에서 안 나오면 <strong>Midjourney</strong>로 첫 사진을 먼저 확정하세요.
             </div>
           </div>
         </div>
@@ -1360,18 +1381,18 @@
           <div>
             <div class="s03-step-title">1번 사진으로 시트 3장 뽑기</div>
             <div class="s03-step-desc">
-              방금 확정한 첫 사진을 1번 참고 사진(<code>@Image1</code>)으로 넣습니다.<br>
-              <strong>Seedream 4.5</strong>(주력) · <strong>NanoBanana 2.1</strong>(보조)로 앞·옆·뒤 / 표정 / 2명 비교 시트를 뽑습니다.
+              확정한 첫 사진(<code>@Image1</code>)을 넣고 <strong>Seedream 4.5</strong>(주력) · <strong>NanoBanana 2.1</strong>(보조)에서<br>
+              앞·옆·뒤 / 표정 / 2명 비교 시트를 각각 뽑습니다.
             </div>
           </div>
         </div>
         <div class="s03-step">
           <span class="num-dot">3</span>
           <div>
-            <div class="s03-step-title">본격 작업 전 3장만 미리 테스트하기</div>
+            <div class="s03-step-title">3장 미리 테스트하고 팀원에게 전달</div>
             <div class="s03-step-desc">
-              얼굴 가까이 · 옆모습 · 다른 배경 투샷 3장을 미리 뽑아봅니다.<br>
-              자꾸 망가지는 부분(손가락·눈·키 등)만 골라 금지 문구에 적어두고 팀원에게 넘깁니다.
+              얼굴 가까이 · 옆모습 · 다른 배경 3장을 미리 뽑아보고,<br>
+              깨지는 부분만 골라 금지 문구에 적어둔 뒤 함께 넘깁니다.
             </div>
           </div>
         </div>
@@ -1608,7 +1629,7 @@
               <button class="tpl-copy-btn" type="button" data-copy="tpl1">프롬프트 복사</button>
             </div>
           </div>
-          <div class="tpl-summary">맨 처음 정면 서 있는 기준 사진 1장을 깔끔한 회색 배경으로 뽑을 때 (안 나오면 Midjourney 사용)</div>
+          <div class="tpl-summary">모아둔 레퍼런스 사진을 함께 넣고, 정면 서 있는 기준 사진 1장을 회색 배경으로 뽑을 때 (안 나오면 Midjourney 사용)</div>
           <pre class="code-strip" id="tpl1">[ROLE &amp; GOAL]
 Master hero character anchor image for production consistency. Single character only, centered in frame, clean full-body or three-quarter view.
 
@@ -1767,19 +1788,24 @@ no text, no height numbers, no cm labels, no ruler graphics, no face blending be
     </div>
 
     <div class="flow-bar">
+      <div class="flow-step ref-step">
+        <div class="flow-num">00 &nbsp; 핵심</div>
+        <div class="flow-title">레퍼런스 수집<br><span style="font-weight:400; font-size:12px; color:var(--ink-body);">핀터레스트·인스타 분위기·질감</span></div>
+      </div>
+      <div class="flow-arrow">→</div>
       <div class="flow-step">
         <div class="flow-num">01</div>
-        <div class="flow-title">기준 사진 1장 확정<br><span style="font-weight:400; font-size:12px; color:var(--ink-muted);">안 나오면 Midjourney로 먼저 뽑기</span></div>
+        <div class="flow-title">기준 사진 1장 확정<br><span style="font-weight:400; font-size:12px; color:var(--ink-muted);">안 나오면 Midjourney로 돌파</span></div>
       </div>
       <div class="flow-arrow">→</div>
       <div class="flow-step">
         <div class="flow-num">02</div>
-        <div class="flow-title">Seedream 4.5로 시트 3장 뽑기<br><span style="font-weight:400; font-size:12px; color:var(--ink-muted);">앞·옆·뒤 / 표정 / 2명 비교</span></div>
+        <div class="flow-title">Seedream 4.5 시트 3장<br><span style="font-weight:400; font-size:12px; color:var(--ink-muted);">앞·옆·뒤 / 표정 / 2명 비교</span></div>
       </div>
       <div class="flow-arrow">→</div>
       <div class="flow-step final">
         <div class="flow-num">03 &nbsp; 최종 완료</div>
-        <div class="flow-title">3장 테스트 통과 · 팀원에게 전달<br><span style="font-weight:400; font-size:12px; color:var(--ink-head);">원본 시트 + 고정 문구 메모 묶음</span></div>
+        <div class="flow-title">3장 테스트 · 팀원 전달<br><span style="font-weight:400; font-size:12px; color:var(--ink-head);">원본 시트 + 고정 문구 묶음</span></div>
       </div>
     </div>
   </section>
@@ -1793,6 +1819,7 @@ no text, no height numbers, no cm labels, no ruler graphics, no face blending be
         <div class="t-eyebrow">파일 정리 방법</div>
         <h3 class="t-h2">팀원 · AI에게 넘길 때 폴더 정리법</h3>
         <pre class="folder-pre">[캐릭터이름]_시트_전달폴더/
+├── 00_참고레퍼런스/             # 핀터레스트·인스타 등 원하는 느낌 모음
 ├── 01_첫기준사진/
 │   └── 기준사진.png             # 1단계에서 확정한 첫 사진 1장
 ├── 02_시트모음/
